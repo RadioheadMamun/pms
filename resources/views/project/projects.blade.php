@@ -99,8 +99,6 @@ All Projects | PMS
                                 @endif </span> {{ Carbon\Carbon::parse($project->end_date)->diffInDays() ?? 'N/A' }} Days
                             </td>
                             <td style="color: black;"><span>€ </span> {{ $project->get_project->project_cost ?? '000' }}</td>
-                            <td style="color: red;"><span>€ </span> {{ App\Models\Expenses::where('project', '=', $project->id)->sum('amount') ?? '000' }}</td>
-                            <td style="color: green;"><span>€ </span> {{ $project->get_project->project_cost - App\Models\Expenses::where('project', '=', $project->id)->sum('amount') ?? '000' }}</td>
                             <td class="text-center">
                                 @if ($project->status == 1)
                                     <span class="badge-pill badge-warning s2">Ongoing</span>
