@@ -76,7 +76,6 @@ All Projects | PMS
                         <th>Project Name</th>
                         <th>Start Date</th>
                         <th>End Date</th>
-                        <th>Remaining Days</th>
                         <th>Project Cost</th>
                         <th>Status</th>
                         <th>Action</th>
@@ -90,13 +89,6 @@ All Projects | PMS
                             <td><a href="{{ route('ManageProject', $project->id) }}" width="10%" style="white-space: pre-wrap">{{ $project->get_project->project_name ?? 'N/A' }}</a></td>
                             <td>{{ Carbon\Carbon::parse($project->start_date)->format('d-m-Y') ?? 'N/A' }}</td>
                             <td>{{ Carbon\Carbon::parse($project->end_date)->format('d-m-Y') ?? 'N/A' }}</td>
-                            <td>
-                                <span>@if ($project->end_date < \Carbon\Carbon::now())
-                                    -
-                                @else
-                                    +
-                                @endif </span> {{ Carbon\Carbon::parse($project->end_date)->diffInDays() ?? 'N/A' }} Days
-                            </td>
                             <td style="color: black;"><span>€ </span> {{ $project->get_project->project_cost ?? '000' }}</td>
                             <td class="text-center">
                                 @if ($project->status == 1)

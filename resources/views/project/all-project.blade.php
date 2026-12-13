@@ -83,7 +83,6 @@ All Projects | PMS
                         <th>Ministry & Division</th>
                         <th>Start Date</th>
                         <th>End Date</th>
-                        <th>Remaining Days</th>
                         <th>Project Cost</th>
                         <th>User</th>
                         <th>Status</th>
@@ -101,13 +100,6 @@ All Projects | PMS
                             <td width="10%" style="white-space: pre-wrap;">{{ $project->mister ?? 'N/A' }}</td>
                             <td>{{ Carbon\Carbon::parse($project->start_date)->format('d-m-Y') ?? 'N/A' }}</td>
                             <td>{{ Carbon\Carbon::parse($project->end_date)->format('d-m-Y') ?? 'N/A' }}</td>
-                            <td>
-                                <span>@if ($project->end_date < \Carbon\Carbon::now())
-                                    -
-                                @else
-                                    +
-                                @endif </span> {{ Carbon\Carbon::parse($project->end_date)->diffInDays() ?? 'N/A' }} Days
-                            </td>
                             <td style="color: black;"><span>€ </span> {{ $project->project_cost ?? '000' }}</td>
                             <td>
                                 @if ($project->update_user == NULL)

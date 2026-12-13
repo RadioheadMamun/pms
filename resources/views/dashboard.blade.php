@@ -5,7 +5,7 @@ Dashboard | PMS
 @section('content')
 <!-- Breadcubs Area Start Here -->
 <div class="breadcrumbs-area">
-    <h3>Admin Dashboard</h3>
+    <h3>Dashboard</h3>
 </div>
 <!-- Breadcubs Area End Here -->
 <!-- Dashboard summery Start Here -->
