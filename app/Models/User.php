@@ -2,20 +2,15 @@
 
 namespace App\Models;
 
-// use Backpack\CRUD\app\Models\Traits\CrudTrait;
-use CrudTrait;
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-// use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
-    use SoftDeletes;
-
+    use HasFactory, Notifiable, SoftDeletes, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -48,19 +43,23 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    function get_user() {
+    public function get_user()
+    {
         return $this->hasMany(ExpensesCategory::class, 'add_user');
     }
 
-    function up_user() {
+    public function up_user()
+    {
         return $this->hasMany(ExpensesCategory::class, 'update_user');
     }
 
-    function project() {
+    public function project()
+    {
         return $this->hasMany(Project::class, 'user');
     }
 
-    function projects() {
+    public function projects()
+    {
         return $this->hasMany(Project::class, 'update_user');
     }
 }

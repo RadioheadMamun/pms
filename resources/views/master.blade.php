@@ -143,57 +143,106 @@
                         <li class="nav-item">
                             <a href="{{ route('dashboard') }}" class="nav-link"><i class="flaticon-dashboard"></i><span> Dashboard</span></a>
                         </li>
+
+                        {{-- Project menu --}}
+                        @canany(['projects.view', 'projects.view-assigned', 'projects.view-all', 'projects.create'])
                         <li class="nav-item sidebar-nav-item">
                             <a href="#" class="nav-link"><i class="flaticon-books"></i><span> Project</span></a>
                             <ul class="nav sub-group-menu">
-                                <li class="nav-item">
-                                    <a href="{{ route('AllProjects') }}" class="nav-link"><i class="fas fa-city text-orange-peel"></i> All Project</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('Projects') }}" class="nav-link"><i class="fas fa-city text-orange-peel"></i> Projects</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('AddProject') }}" class="nav-link"><i class="fas fa-plus-circle text-orange"></i> Add Project</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('OngoingProjects') }}" class="nav-link"><i class="far fa-file-alt text-dark-pastel-green"></i> Ongoing Project</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('RunningProjects') }}" class="nav-link"><i class="fas fa-cogs text-blue"></i> Running Project</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('ProgressProjects') }}" class="nav-link"><i class="fa fa-chart-line text-green"></i> Project Progress</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('CompleteProjects') }}" class="nav-link"><i class="far fa-check-circle text-green"></i> Complete Project</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('ProjectPermission') }}" class="nav-link"><i class="fas fa-user-cog text-yellow"></i> Project Permission</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('TrashProjects') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash Project</a>
-                                </li>
+                                @can('projects.view-all')
+                                <li class="nav-item"><a href="{{ route('AllProjects') }}" class="nav-link"><i class="fas fa-city text-orange-peel"></i> All Project</a></li>
+                                @endcan
+                                @can('projects.view-assigned')
+                                <li class="nav-item"><a href="{{ route('Projects') }}" class="nav-link"><i class="fas fa-city text-orange-peel"></i> Projects</a></li>
+                                @endcan
+                                @can('projects.create')
+                                <li class="nav-item"><a href="{{ route('AddProject') }}" class="nav-link"><i class="fas fa-plus-circle text-orange"></i> Add Project</a></li>
+                                @endcan
+                                @can('projects.view')
+                                <li class="nav-item"><a href="{{ route('OngoingProjects') }}" class="nav-link"><i class="far fa-file-alt text-dark-pastel-green"></i> Ongoing Project</a></li>
+                                <li class="nav-item"><a href="{{ route('RunningProjects') }}" class="nav-link"><i class="fas fa-cogs text-blue"></i> Running Project</a></li>
+                                <li class="nav-item"><a href="{{ route('ProgressProjects') }}" class="nav-link"><i class="fa fa-chart-line text-green"></i> Project Progress</a></li>
+                                <li class="nav-item"><a href="{{ route('CompleteProjects') }}" class="nav-link"><i class="far fa-check-circle text-green"></i> Complete Project</a></li>
+                                @endcan
+                                @can('projects.manage-user-access')
+                                <li class="nav-item"><a href="{{ route('ProjectPermission') }}" class="nav-link"><i class="fas fa-user-cog text-yellow"></i> Project Permission</a></li>
+                                @endcan
+                                @can('projects.trash')
+                                <li class="nav-item"><a href="{{ route('TrashProjects') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash Project</a></li>
+                                @endcan
                             </ul>
                         </li>
+                        @endcanany
+
+                        {{-- Expenses menu --}}
+                        @canany(['expenses.view', 'expenses.create', 'expense-categories.view', 'expense-categories.create'])
+                        <li class="nav-item sidebar-nav-item">
+                            <a href="#" class="nav-link"><i class="flaticon-money text-red"></i><span> Expense</span></a>
+                            <ul class="nav sub-group-menu">
+                                @can('expense-categories.view')
+                                <li class="nav-item"><a href="{{ route('ExpensesCategory') }}" class="nav-link"><i class="far fa-money-bill-alt text-blue"></i> Expenses Category</a></li>
+                                @endcan
+                                @can('expenses.view')
+                                <li class="nav-item"><a href="{{ route('AllExpenses') }}" class="nav-link"><i class="fas fa-list text-orange"></i> List Expenses</a></li>
+                                @endcan
+                                @can('expenses.create')
+                                <li class="nav-item"><a href="{{ route('AddExpense') }}" class="nav-link"><i class="fas fa-cart-plus text-blue"></i> Add Project Expense</a></li>
+                                @endcan
+                                @can('expense-categories.trash')
+                                <li class="nav-item"><a href="{{ route('TrashExpensesCategory') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash Category</a></li>
+                                @endcan
+                                @can('expenses.trash')
+                                <li class="nav-item"><a href="{{ route('TrashExpenses') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash Project Expense</a></li>
+                                @endcan
+                            </ul>
+                        </li>
+                        @endcanany
+
+                        {{-- Bill Collection menu --}}
+                        @canany(['bill-collections.view', 'bill-collections.create'])
+                        <li class="nav-item sidebar-nav-item">
+                            <a href="#" class="nav-link"><i class="fas fa-file-invoice-dollar text-green"></i><span> Bill Collection</span></a>
+                            <ul class="nav sub-group-menu">
+                                @can('bill-collections.view')
+                                <li class="nav-item"><a href="{{ route('AllBillCollections') }}" class="nav-link"><i class="far fa-money-bill-alt text-blue"></i> List Bill Collections</a></li>
+                                @endcan
+                                @can('bill-collections.create')
+                                <li class="nav-item"><a href="{{ route('AddBillCollection') }}" class="nav-link"><i class="fas fa-plus-circle text-orange"></i> Add Bill Collection</a></li>
+                                @endcan
+                                @can('bill-collections.trash')
+                                <li class="nav-item"><a href="{{ route('TrashBillCollections') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash Bill Collections</a></li>
+                                @endcan
+                            </ul>
+                        </li>
+                        @endcanany
+
+                        {{-- Settings menu --}}
+                        @canany(['users.view', 'users.create', 'users.trash', 'roles.view'])
                         <li class="nav-item sidebar-nav-item">
                             <a href="#" class="nav-link"><i class="flaticon-settings"></i><span> Settings</span></a>
                             <ul class="nav sub-group-menu">
+                                @canany(['users.view', 'users.create', 'users.trash'])
                                 <li class="nav-item sidebar-nav-item">
                                     <a href="#" class="nav-link"><i class="fas fa-users text-warning"></i><span> User</span></a>
                                     <ul class="nav sub-group-menu">
-                                            <li class="nav-item">
-                                                <a href="{{ route('AllUsers') }}" class="nav-link"><i class="fas fa-users text-warning"></i> All User</a>
-                                            </li>
-                                            <li class="nav-item">
-                                                <a href="{{ route('AddUser') }}" class="nav-link"><i class="fas fa-user-plus text-warning"></i> Add User</a>
-                                            </li>
-                                            <li class="nav-item">
-                                                <a href="{{ route('TrashUsers') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash User</a>
-                                            </li>
+                                        @can('users.view')
+                                        <li class="nav-item"><a href="{{ route('AllUsers') }}" class="nav-link"><i class="fas fa-users text-warning"></i> All User</a></li>
+                                        @endcan
+                                        @can('users.create')
+                                        <li class="nav-item"><a href="{{ route('AddUser') }}" class="nav-link"><i class="fas fa-user-plus text-warning"></i> Add User</a></li>
+                                        @endcan
+                                        @can('users.trash')
+                                        <li class="nav-item"><a href="{{ route('TrashUsers') }}" class="nav-link"><i class="far fa-trash-alt text-red"></i> Trash User</a></li>
+                                        @endcan
                                     </ul>
                                 </li>
+                                @endcanany
+                                @role('Administrator')
+                                <li class="nav-item"><a href="{{ route('RoleManager') }}" class="nav-link"><i class="fas fa-user-shield text-warning"></i> Role Management</a></li>
+                                @endrole
                             </ul>
                         </li>
+                        @endcanany
                     </ul>
                 </div>
             </div>
@@ -242,9 +291,29 @@
 
     <!-- export Scripts -->
     <script>
+        // Store the user's table page-size preference in a non-sensitive cookie.
+        function getCookie(name) {
+            const prefix = name + '=';
+            const cookie = document.cookie.split('; ').find(row => row.startsWith(prefix));
+            return cookie ? decodeURIComponent(cookie.substring(prefix.length)) : null;
+        }
+
+        function setCookie(name, value, days) {
+            const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
+            document.cookie = name + '=' + encodeURIComponent(value)
+                + '; expires=' + expires
+                + '; path=/; SameSite=Lax'
+                + (window.location.protocol === 'https:' ? '; Secure' : '');
+        }
+
         $(document).ready(function(){
-            $('#example').DataTable({
-                pageLength: 25,
+            const allowedPageLengths = [10, 25, 50, 100, -1];
+            const savedPageLength = parseInt(getCookie('pms_table_page_length'), 10);
+            const initialPageLength = allowedPageLengths.includes(savedPageLength) ? savedPageLength : 25;
+
+            const table = $('#example').DataTable({
+                pageLength: initialPageLength,
+                lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'All']],
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
@@ -264,6 +333,13 @@
                         }
                     }
                 ]
+            });
+
+            // Save the selected number of rows for 30 days.
+            $('#example').on('length.dt', function (event, settings, length) {
+                if (allowedPageLengths.includes(length)) {
+                    setCookie('pms_table_page_length', length, 30);
+                }
             });
         });
     </script>

@@ -3,6 +3,7 @@
 All User | PMS
 @endsection
 @section('content')
+@can('users.view')
 <style>
     .ppd {
         font-size: 24px;
@@ -49,7 +50,6 @@ All User | PMS
                         <th class="text-center">Account Name</th>
                         <th class="text-center">User Post</th>
                         <th class="text-center">User Name</th>
-                        <th class="text-center">User Type</th>
                         <th style="width: 80px;" class="text-center">Action</th>
                     </tr>
                 </thead>
@@ -61,12 +61,13 @@ All User | PMS
                         <td>{{ $user->post ?? 'N/A' }}</td>
                         <td>{{ $user->email ?? 'N/A' }}</td>
                         <td class="text-center">
-                            
-                        </td>
-                        <td class="text-center">
                             {{-- <a class="item-title" href="#" data-toggle="tooltip" data-placement="top" title="View"><i class="fas fa-eye text-orange-peel"></i></a>&nbsp;&nbsp; --}}
+                            @can('users.edit')
                             <a class="item-title" href="{{ route('EditUser', $user->id) }}" data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit text-dark-pastel-green"></i></a>&nbsp;&nbsp;
+                            @endcan
+                            @can('users.trash')
                             <a class="item-title" href="{{ route('DeleteUser', $user->id) }}" data-toggle="tooltip" data-placement="top" title="Delete User"><i class="fas fa-user-times text-red"></i></a>
+                            @endcan
                         </td>
                     </tr>
                     @endforeach
@@ -76,4 +77,5 @@ All User | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+@endcan
 @endsection

@@ -10,6 +10,8 @@ Dashboard | PMS
 <!-- Breadcubs Area End Here -->
 <!-- Dashboard summery Start Here -->
 <div class="row gutters-20">
+    @canany(['projects.view-all', 'projects.view-assigned'])
+    @can('projects.view-all')
     <div class="col-3-xxxl col-lg-4 col-sm-6 col-12">
         <a href="{{ route('AllProjects') }}" class="dashboard-item-hover">
             <div class="dashboard-summery-one mg-b-20">
@@ -78,6 +80,8 @@ Dashboard | PMS
             </div>
         </a>
     </div>
+    @endcanany
+    @can('users.view')
     <div class="col-3-xxxl col-lg-4 col-sm-6 col-12">
         <a href="{{ route('AllUsers') }}" class="dashboard-item-hover">
             <div class="dashboard-summery-one mg-b-20">
@@ -95,6 +99,7 @@ Dashboard | PMS
             </div>
         </a>
     </div>
+    @endcan
     <div class="col-3-xxxl col-lg-4 col-sm-6 col-12">
         <a href="{{ route('AllProjects') }}" class="dashboard-item-hover">
             <div class="dashboard-summery-one mg-b-20">
@@ -112,6 +117,7 @@ Dashboard | PMS
             </div>
         </a>
     </div>
+    @endcan
 </div>
 <!-- Dashboard summery End Here -->
 <!-- Dashboard Content Start Here -->

@@ -3,6 +3,7 @@
 Project Wise User Permission | PMS
 @endsection
 @section('content')
+@can('projects.manage-user-access')
 <style>
     .ppd {
         font-size: 24px;
@@ -122,4 +123,6 @@ Project Wise User Permission | PMS
     </div>
 </div>
 <!-- Project Wise User Permission Area End Here -->
+
+@endcan
 @endsection

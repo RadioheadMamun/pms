@@ -3,6 +3,7 @@
 Add New Project | PMS
 @endsection
 @section('content')
+@can('projects.create')
 <!-- Breadcubs Area Start Here -->
 <div class="breadcrumbs-area">
     <ul>
@@ -64,4 +65,6 @@ Add New Project | PMS
     </div>
 </div>
 <!-- Add New Project Area End Here -->
+
+@endcan
 @endsection

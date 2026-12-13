@@ -3,6 +3,7 @@
 Progress Project | PMS
 @endsection
 @section('content')
+@can('projects.view-all')
 <style>
     .ppd {
         font-size: 24px;
@@ -53,7 +54,7 @@ Progress Project | PMS
                             <td>{{ $project->project_name ?? 'N/A' }}</td>
                             <td><a href="{{ route('ProgressEdit', $project->id) }}">{{ $project->project_progress ?? '0' }}%</a></td>
                             <td class="text-center">
-                                @can('progress_edit')
+                                @can('projects.update-progress')
                                     <a class="item-title text-dark-pastel-green" href="{{ route('ProgressEdit', $project->id) }}"><i class="fas fa-chart-line"></i> Progress Update</a>
                                 @endcan
                             </td>
@@ -65,4 +66,6 @@ Progress Project | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+
+@endcan
 @endsection

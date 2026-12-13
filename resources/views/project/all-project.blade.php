@@ -3,6 +3,7 @@
 All Projects | PMS
 @endsection
 @section('content')
+@can('projects.view-all')
 <style>
     .ppd {
         font-size: 24px;
@@ -30,7 +31,9 @@ All Projects | PMS
                     <h3><i class="fas fa-city text-orange-peel"></i> All Projects</h3>
                 </div>
                 <div class="button" style="padding-left: 15px;">
+                    @can('projects.create')
                     <a href="{{ route('AddProject') }}" class="btn btn-primary" style="font-size: 14px; background:#0000ff; border:none;"><i class="fas fa-plus"></i> Add</a>
+                    @endcan
                 </div>
             </div>
             @if (session('AddProject'))
@@ -125,14 +128,16 @@ All Projects | PMS
                                 @endif
                             </td>
                             <td>
+                                @can('projects.change-status')
                                 @if ($project->status == 1)
                                     <a class="item-title" href="{{ route('AcceptProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Accept"><i class="fas fa-check text-orange-peel text-primary"></i></a>&nbsp;&nbsp;&nbsp;
                                 @elseif($project->status == 2)
                                     <a class="item-title" href="{{ route('ProjectPending', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Unaccept"><i class="fas fa-times text-orange"></i></a>&nbsp;&nbsp;&nbsp;
                                     <a class="item-title" href="{{ route('ProjectComplete', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Complete"><i class="fas fa-check-double text-orange-peel text-primary"></i></a>&nbsp;&nbsp;&nbsp;
-                                    @elseif($project->status == 3)
-                                        <a class="item-title" href="{{ route('AcceptProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Incomplete"><i class="fas fa-times text-orange-peel"></i></a>&nbsp;&nbsp;&nbsp;
+                                @elseif($project->status == 3)
+                                    <a class="item-title" href="{{ route('AcceptProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Incomplete"><i class="fas fa-times text-orange-peel"></i></a>&nbsp;&nbsp;&nbsp;
                                 @endif
+                                @endcan
                                 <a class="item-title" href="{{ route('EditProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit text-dark-pastel-green"></i></a>&nbsp;&nbsp;&nbsp;
                                 <a class="item-title" href="{{ route('DeleteProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Delete"><i class="fas fa-trash-alt text-orange-red"></i></a>
                             </td>
@@ -144,4 +149,6 @@ All Projects | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+
+@endcan
 @endsection

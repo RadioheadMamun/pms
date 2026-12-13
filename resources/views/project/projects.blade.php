@@ -3,6 +3,7 @@
 All Projects | PMS
 @endsection
 @section('content')
+@can('projects.view-assigned')
 <style>
     .ppd {
         font-size: 24px;
@@ -77,8 +78,6 @@ All Projects | PMS
                         <th>End Date</th>
                         <th>Remaining Days</th>
                         <th>Project Cost</th>
-                        <th>Expenses</th>
-                        <th>Remaining Funds</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -109,7 +108,7 @@ All Projects | PMS
                                 @endif
                             </td>
                             <td>
-                                @can('project_add')
+                                @can('projects.change-status')
                                     @if ($project->status == 1)
                                         <a class="item-title" href="{{ route('AcceptProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Accept"><i class="fas fa-check text-orange-peel text-primary"></i></a>&nbsp;&nbsp;&nbsp;
                                     @elseif($project->status == 2)
@@ -119,10 +118,10 @@ All Projects | PMS
                                             <a class="item-title" href="{{ route('AcceptProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Incomplete"><i class="fas fa-times text-orange-peel"></i></a>&nbsp;&nbsp;&nbsp;
                                     @endif
                                 @endcan
-                                @can('project_edit')
+                                @can('projects.edit')
                                     <a class="item-title" href="{{ route('EditProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit text-dark-pastel-green"></i></a>&nbsp;&nbsp;&nbsp;
                                 @endcan
-                                @can('project_delete')
+                                @can('projects.trash')
                                     <a class="item-title" href="{{ route('DeleteProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Delete"><i class="fas fa-trash-alt text-orange-red"></i></a>
                                 @endcan
                             </td>
@@ -134,4 +133,6 @@ All Projects | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+
+@endcan
 @endsection

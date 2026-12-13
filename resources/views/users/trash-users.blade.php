@@ -3,6 +3,7 @@
 Users Trash | PMS
 @endsection
 @section('content')
+@can('users.trash')
 <style>
     .ppd {
         font-size: 24px;
@@ -67,8 +68,12 @@ Users Trash | PMS
                             
                         </td>
                         <td class="text-center">
+                            @can('users.restore')
                             <a class="item-title" href="{{ route('RestoreUser', $user->id) }}" data-toggle="tooltip" data-placement="top" title="Restore"><i class="fas fa-recycle text-dark-pastel-green"></i></a>&nbsp;&nbsp;
+                            @endcan
+                            @can('users.force-delete')
                             <a class="item-title" href="{{ route('PermanentDeleteUser', $user->id) }}" data-toggle="tooltip" data-placement="top" title="Permanent Delete"><i class="fas fa-user-times text-red"></i></a>
+                            @endcan
                         </td>
                     </tr>
                     @endforeach
@@ -78,4 +83,5 @@ Users Trash | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+@endcan
 @endsection

@@ -3,6 +3,7 @@
 Project View | PMS
 @endsection
 @section('content')
+@can('projects.view')
 <style>
     .ppd {
         font-size: 24px;
@@ -87,4 +88,6 @@ Project View | PMS
 </div>
 <!-- Project Expense Summary Table Area Start Here -->
 <!-- Project Expense Summary Table Area End Here -->
+
+@endcan
 @endsection

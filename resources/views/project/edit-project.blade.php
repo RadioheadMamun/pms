@@ -3,6 +3,7 @@
 Edit Project | PMS
 @endsection
 @section('content')
+@can('projects.edit')
 <!-- Breadcubs Area Start Here -->
 <div class="breadcrumbs-area">
     <ul>
@@ -62,4 +63,6 @@ Edit Project | PMS
     </div>
 </div>
 <!-- Add New Project Area End Here -->
+
+@endcan
 @endsection

@@ -3,6 +3,7 @@
 Trash Projects | PMS
 @endsection
 @section('content')
+@can('projects.trash')
 <style>
     .ppd {
         font-size: 24px;
@@ -74,8 +75,12 @@ Trash Projects | PMS
                             </td>
                             <td style="color: black;"><span>€ </span> {{ $project->project_cost ?? '000' }}</td>
                             <td>
+                                @can('projects.restore')
                                 <a class="item-title" href="{{ route('RestoreProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Restore"><i class="fas fa-check-double text-dark-pastel-green"></i></a>&nbsp;&nbsp;&nbsp;
+                                @endcan
+                                @can('projects.force-delete')
                                 <a class="item-title" href="{{ route('PermanentDeleteProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Permanent Delete"><i class="fas fa-trash-alt text-orange-red"></i></a>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
@@ -85,4 +90,6 @@ Trash Projects | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+
+@endcan
 @endsection

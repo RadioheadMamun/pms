@@ -3,6 +3,7 @@
 User Add | PMS
 @endsection
 @section('content')
+@can('users.create')
 
 <style>
     .ppd {
@@ -92,4 +93,5 @@ User Add | PMS
     </div>
 </div>
 <!-- Add User Table Area End Here -->
+@endcan
 @endsection

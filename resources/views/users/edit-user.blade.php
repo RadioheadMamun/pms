@@ -32,6 +32,7 @@ User Edit | PMS
 <!-- Breadcubs Area End Here -->
 <!-- Edit User Area Start Here -->
 <div class="card height-auto">
+    @can('users.edit')
     <div class="card-body">
         <div class="heading-layout1">
             <div class="item-title">
@@ -81,6 +82,8 @@ User Edit | PMS
             </div>
         </form>
     </div>
+    @endcan
+    @can('users.update-password')
     <div class="card-body">
         <div class="heading-layout1">
             <div class="item-title">
@@ -119,6 +122,7 @@ User Edit | PMS
             </div>
         </form>
     </div>
+    @endcan
 </div>
 <!-- Edit User Area End Here -->
 @endsection

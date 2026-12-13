@@ -3,6 +3,7 @@
 Running Project | PMS
 @endsection
 @section('content')
+@can('projects.view-all')
 <style>
     .ppd {
         font-size: 24px;
@@ -64,9 +65,15 @@ Running Project | PMS
                             </td>
                             <td style="color: black;"><span>€ </span> {{ $project->project_cost ?? '000' }}</td>
                             <td>
+                                @can('projects.complete')
                                 <a class="item-title" href="{{ route('ProjectComplete', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Complete"><i class="fas fa-check text-orange-peel text-blue"></i></a>&nbsp;&nbsp;&nbsp;
+                                @endcan
+                                @can('projects.edit')
                                 <a class="item-title" href="{{ route('EditProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Edit"><i class="fas fa-edit text-dark-pastel-green"></i></a>&nbsp;&nbsp;&nbsp;
+                                @endcan
+                                @can('projects.trash')
                                 <a class="item-title" href="{{ route('DeleteProject', $project->id) }}" data-toggle="tooltip" data-placement="top" title="Delete"><i class="fas fa-trash-alt text-orange-red"></i></a>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
@@ -76,4 +83,6 @@ Running Project | PMS
     </div>
 </div>
 <!-- Project Table Area End Here -->
+
+@endcan
 @endsection
