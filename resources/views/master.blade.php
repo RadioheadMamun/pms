@@ -251,7 +251,7 @@
                 @yield('content')
                 <!-- Footer Area Start Here -->
                 <footer class="footer-wrap-layout1">
-                    <div class="copyright">© Copyrights | PMS 2026. All rights reserved.</div>
+                    <div class="copyright">© 2026 PMS · Team: Shawon &amp; Abdullah Al Mamun · Contact: shawonazadi10@gmail.com</div>
                 </footer>
                 <!-- Footer Area End Here -->
             </div>
